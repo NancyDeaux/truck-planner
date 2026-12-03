@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truck Planner</title>
+</head>
+<body>
+
+    <main class="container py-5">
+        <h1 class="display-6 fw-bold"> Sip Happens Truck Planner</h1>
+        <p class="lead text-secondary mb-4">Where should we park this week?</p>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                 <div class="col-6 col-md-3">
+                    <label for="city" class="form-label">City</label>
+                    <select id="city" class="form-select">
+                        <option value="latitude=29.9511&longitude=-90.0715">New Orleans</option>
+                        <option value="latitude=30.2672&longitude=-97.7431">Austin</option>
+                        <option value="latitude=29.7604&longitude=-95.3698">Houston</option>
+                   </select>
+                 </div>
+                 <div class="col-6 col-md-3">
+                 <label for="days" class="form-label">Days (1-16)</label>
+                 <input id="days" class="form-control" type="number" min="1" max="16" value="3">
+                </div>
+                <div class="col-6 col-md-4">
+                    <button id="forecast-btn" class="btn btn-warning w-100 fw-bold">Get Forecast</button>
+               
+                </div>
+                </div>
+             </div>
+             </div>
+
+             <p id="status" class="fw-bold"></p>
+             <ul id="results" class="list-group shadow-sm"></ul>
+    </main>
+    <script src="scripts.js"></script>
+</body>
+</html>
