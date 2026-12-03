@@ -10,13 +10,13 @@
 
     <main class="container py-5">
         <h1 class="display-6 text-warning fw-bold"> Sip Happens Truck Planner</h1>
-        <p class="text-light lead text-secondary mb-4">Where should we park this week?</p>
+        <p class="lead text-secondary mb-4">Where should we park this week?</p>
 
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <div class="row g-3 align-items-end">
         <!-- City Input-->
-                    <div class="col-6 col-md-3">
+                    <div class="col-12 col-md-5">
                     <label for="city" class="form-label">City</label>
                     <select id="city" class="form-select">
                         <option value=""> Choose a city...</option>
@@ -27,7 +27,7 @@
                  </div>
                  <div class="col-6 col-md-3">
                  <label for="days" class="form-label">Days (1-16)</label>
-                 <input id="days" class="form-control" type="number" min="1" max="16" value="3">
+                 <input id="days" type="number" class="form-control" value="3" min="1" max="16">
                 </div>
 
                 <!--Forecast Button-->
@@ -39,7 +39,7 @@
              </div>
              </div>
 
-             <p id="status" class="fw-bold"></p>
+             <p id="status" class="fw-bold text-light"></p>
              <ul id="results" class="list-group shadow-sm"></ul>
     </main>
     <script src="scripts.js"></script>
