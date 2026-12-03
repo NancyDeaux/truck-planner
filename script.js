@@ -2,7 +2,7 @@
 const citySelect = document.getElementById("city");
 const daysBox = document.getElementById("days");
 const forecastBtn = document.getElementById("forecast-btn");
-const status = document.getElementById("status");
+const statusMessage = document.getElementById("status");
 const results = document.getElementById("results");
 
 // Async function to fetch the forecast
@@ -13,14 +13,14 @@ async function getForecast() {
 
     // Clear old results and update status
     results.textContent = "";
-    statusText.textContent = "Loadind forecast...";
+    statusMessage.textContent = "Loading forecast...";
 
     // Fetch the data from the API
     const response = await fetch(url);
     
     // Handle non-OK responses
     if(!response.ok) {
-        status.textContent = `Couldn't get forecast (${response.status}). Try days 1 to 16`;
+        statusMessage.textContent = `Couldn't get forecast (${response.status}). Try days 1 to 16`;
         return;
     }
 
@@ -30,6 +30,9 @@ async function getForecast() {
     // Log the data to the console for debugging
     console.log(data);
 
+    // Clear the status message
+    statusMessage.textContent = "";
+
     // Loop through the forecast data and display it
     for (let i = 0; i < data.daily.time.length; i++) {
         const row = document.createElement('li');
@@ -38,8 +41,12 @@ async function getForecast() {
         results.appendChild(row);
     }
 } catch (error) {
-    statusText.textContent = "Can't reach the weather server. Check your internet and try again.";
+    console.error("Error fetching forecast:", error);
+    statusMessage.textContent = "Can't reach the weather server. Check your internet and try again.";
 }
 }
 // Attach event listener to the forecast button
-forecastBtn.addEventListener("click", getForecast);
+forecastBtn.addEventListener("click", () => {
+    console.log("Forecast button clicked");
+    getForecast();
+});
